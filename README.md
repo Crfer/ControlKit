@@ -1,27 +1,39 @@
 # controlkit
 
-`controlkit` is a compact Python package for teaching the fundamentals of linear control systems.
+`controlkit` is a compact educational Python package for introductory control and 2D dynamical systems.
 
-## Scope of v0.1
+## Scope (v0.1)
 
-This first iteration focuses on a small, reliable API for:
-
-- LTI representations:
-  - `TransferFunction`
-  - `StateSpace`
-- Time-domain simulation (state-space):
+### Linear systems (LTI)
+- `TransferFunction`
+- `StateSpace`
+- Time responses for state-space SISO:
   - `step_response`
   - `impulse_response`
-- Frequency-domain analysis (state-space):
+- Frequency analysis for state-space SISO:
+  - `frequency_response`
   - `bode_plot`
   - `nyquist_plot`
-- Basic plotting helper:
-  - `step_plot`
-- 2D nonlinear dynamics (`dynviz`):
-  - `rk4`, `solve_ivp_wrapper`
-  - `phase_portrait_2d`, `nullclines_2d`, `plot_phase_2d`
+- Discretization helpers:
+  - `c2d(..., method="zoh")`
+  - `c2d(..., method="tustin")`
 
-Dependencies are intentionally minimal: `numpy`, `scipy`, `matplotlib`.
+### Nonlinear 2D dynamics (`dynviz`)
+- ODE integration:
+  - `rk4`
+  - `solve_ivp_wrapper`
+- Phase-plane utilities:
+  - `phase_portrait_2d`
+  - `nullclines_2d`
+  - `plot_phase_2d`
+
+## Dependencies
+
+Only:
+- `numpy`
+- `scipy`
+- `matplotlib`
+- `pytest` (dev/testing)
 
 ## Installation
 
@@ -29,21 +41,19 @@ Dependencies are intentionally minimal: `numpy`, `scipy`, `matplotlib`.
 pip install .
 ```
 
-For development/tests:
+For development:
 
 ```bash
 pip install -e .[dev]
 ```
 
-## Quick example
+## Minimal example (LTI)
 
 ```python
 import numpy as np
 from controlkit import StateSpace
 from controlkit.simulation.time_response import step_response
-from controlkit.analysis.frequency import bode_plot
 
-# First-order low-pass: G(s) = 1 / (s + 1)
 A = np.array([[-1.0]])
 B = np.array([[1.0]])
 C = np.array([[1.0]])
@@ -52,27 +62,23 @@ sys = StateSpace(A, B, C, D)
 
 t = np.linspace(0.0, 5.0, 200)
 t_out, y = step_response(sys, t)
-
-w = np.logspace(-2, 2, 200)
-fig, axes = bode_plot(sys, w)
 ```
 
-## Philosophy
-
-- Keep API small and explicit.
-- Prefer clear error messages over implicit behavior.
-- Prioritize reproducible educational examples.
-
-## License
-
-MIT License. See `LICENSE`.
-
-
 ## dynviz examples
-
-Run ready-to-use scripts:
 
 ```bash
 python examples/van_der_pol.py
 python examples/lotka_volterra.py
 ```
+
+Both scripts generate a phase-portrait figure in the current directory.
+
+## Project principles
+
+- Small, explicit API.
+- Clear errors and basic input validation.
+- Reproducible teaching-oriented defaults.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
