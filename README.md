@@ -1,24 +1,39 @@
 # controlkit
 
-`controlkit` is a compact Python package for teaching the fundamentals of linear control systems.
+`controlkit` is a compact educational Python package for introductory control and 2D dynamical systems.
 
-## Scope of v0.1
+## Scope (v0.1)
 
-This first iteration focuses on a small, reliable API for:
-
-- LTI representations:
-  - `TransferFunction`
-  - `StateSpace`
-- Time-domain simulation (state-space):
+### Linear systems (LTI)
+- `TransferFunction`
+- `StateSpace`
+- Time responses for state-space SISO:
   - `step_response`
   - `impulse_response`
-- Frequency-domain analysis (state-space):
+- Frequency analysis for state-space SISO:
+  - `frequency_response`
   - `bode_plot`
   - `nyquist_plot`
-- Basic plotting helper:
-  - `step_plot`
+- Discretization helpers:
+  - `c2d(..., method="zoh")`
+  - `c2d(..., method="tustin")`
 
-Dependencies are intentionally minimal: `numpy`, `scipy`, `matplotlib`.
+### Nonlinear 2D dynamics (`dynviz`)
+- ODE integration:
+  - `rk4`
+  - `solve_ivp_wrapper`
+- Phase-plane utilities:
+  - `phase_portrait_2d`
+  - `nullclines_2d`
+  - `plot_phase_2d`
+
+## Dependencies
+
+Only:
+- `numpy`
+- `scipy`
+- `matplotlib`
+- `pytest` (dev/testing)
 
 ## Installation
 
