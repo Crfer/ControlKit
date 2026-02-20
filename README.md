@@ -41,19 +41,21 @@ Only:
 pip install .
 ```
 
-For development:
+For development/tests:
 
 ```bash
 pip install -e .[dev]
 ```
 
-## Minimal example (LTI)
+## Quick example
 
 ```python
 import numpy as np
 from controlkit import StateSpace
 from controlkit.simulation.time_response import step_response
+from controlkit.analysis.frequency import bode_plot
 
+# First-order low-pass: G(s) = 1 / (s + 1)
 A = np.array([[-1.0]])
 B = np.array([[1.0]])
 C = np.array([[1.0]])
@@ -62,23 +64,17 @@ sys = StateSpace(A, B, C, D)
 
 t = np.linspace(0.0, 5.0, 200)
 t_out, y = step_response(sys, t)
+
+w = np.logspace(-2, 2, 200)
+fig, axes = bode_plot(sys, w)
 ```
 
-## dynviz examples
+## Philosophy
 
-```bash
-python examples/van_der_pol.py
-python examples/lotka_volterra.py
-```
-
-Both scripts generate a phase-portrait figure in the current directory.
-
-## Project principles
-
-- Small, explicit API.
-- Clear errors and basic input validation.
-- Reproducible teaching-oriented defaults.
+- Keep API small and explicit.
+- Prefer clear error messages over implicit behavior.
+- Prioritize reproducible educational examples.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+MIT License. See `LICENSE`.
